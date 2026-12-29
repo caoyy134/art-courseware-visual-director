@@ -22,6 +22,51 @@
 
 ---
 
+## 只用这个 Skill 会产出什么？（真实案例拆解）
+
+下面以一次真实的美术课件重构流程为蓝本，完整展示从**“喂入原始素材”**到**“交付教室可用单文件课件”**的实际产出：
+
+### ① 实测素材 60-30-10 取色报告 + 三风格对比样张 `style-tiles.html`
+动手写整套课件前，Skill 会先调用 `scripts/analyze_assets.py` 对本课真实参考图做量化采样，给出 **60% 柔雾底 / 30% 墨线结构 / 10% 焦点点缀色** 报告，再生成一个轻量的 `style-tiles.html`，同时呈现 **3 套色系、导航与物理材质截然不同的方案**，让你先拍板（或混搭“A 的排版 + B 的配色”）再展开全课。
+
+![实测素材 60-30-10 取色报告与三风格同屏对比样张](docs/showcase/01-style-tiles-overview.jpg)
+
+### ② 同一批素材，产出 3 套互不撞脸的世界观方案
+不是换皮改色，而是从**容器形态、导航结构、物理肌理到互动方式**全部重构，点击任意方案即可 100% 全屏沉浸预览：
+
+| A · 独立 Zine 漫画特刊 | B · 丝绒蕾丝痛包橱窗 | C · 活页方格手账本 |
+| :---: | :---: | :---: |
+| ![独立 Zine 漫画特刊样张](docs/showcase/02-archetype-zine.jpg) | ![丝绒蕾丝痛包橱窗样张](docs/showcase/03-archetype-velvet-lace.jpg) | ![活页方格手账本样张](docs/showcase/04-archetype-journal.jpg) |
+| 半调网点底纸 + 左侧竖排纯黑刊脊 + 倾斜粗黑漫格 + 画风滤镜瞬切 | 柔雾丝绒 + SVG 蕾丝波浪 + 圆形吧唧托盘导航 + 鼠标触发镭射扫光与翻卡 | 5mm 方格纸 + 金属装订环 + 彩色索引耳标 + 可勾选角色锚点自查清单 |
+
+### ③ 全离线单文件 16:9 交互课件 + 跨课防撞实证
+切换到下一门课（例如素描光影专题课）时，Skill 会自动读取 `references/style-registry.json` 避开前几课的明暗基调、色族与骨架，生成全新的**「素描纸墙 · 光学测绘画板」**世界观：
+
+![跨课防撞实拍：素描纸墙与 0°–180° 光学测绘刻度尺](docs/showcase/05-cross-lesson-plaster-light.jpg)
+
+- **导航本身属于世界观**：左侧 `0°–180°` 光学刻度尺导航、美纹纸胶带装裱、右下角折角翻页签；
+- **固定 `1440×810` 虚拟 16:9 舞台**：拖动预览窗或切换 70–80 寸教室电视均只做等比缩放、零重排、零滚动条；
+- **一线教室友好**：7–8 米后排清晰可读的大字阶梯、按需唤出的悬浮大字倒计时器（快捷键 `T`）、点击参考图放大灯箱、**全部高清素材 Base64 单文件内嵌**，断网双击即用。
+
+### ④ 可重复打包脚本 + 跨课风格指纹自动回写 + 教案分离
+除了单文件 HTML 课件本体，Skill 还会把工程配套沉淀下来：
+- **可复用离线打包脚本**（如 `build_*.py` / `pack_singlefile.py`）：日后替换或新增高清图，重新跑一次即可生成最新单文件；
+- **自动回写 `references/style-registry.json`**：记录本课视觉指纹，确保下节课绝对不撞脸；
+- **师生视图彻底分离**：教师逐字口播与分钟节奏表不铺在学生投屏页里，而是下沉到配套 Markdown 教案。
+
+### 坦诚边界：只用本 Skill 必得 vs. 可按需延展的整包交付
+
+实际给整期课程做交付时，文件夹里往往还会配套其他资料（如下图）。下面清晰区分**只用本 Skill 的直接产出**，以及**可以在核心课件完成后继续让 AI 助手延伸补齐的整包内容**：
+
+| 范围 | 具体产出物 |
+| :--- | :--- |
+| **只用本 Skill 必然产出** | 60-30-10 素材取色报告 · `style-tiles.html` 三风格样张对比页 · 100% 离线单文件 16:9 交互 HTML 课件（含定制微交互、大字红线、悬浮倒计时） · 可复用 Base64 打包脚本 · 自动更新的 `style-registry.json` 防撞记录 · 教案与学生投屏页分离规范 |
+| **可选延展（需在后续对话按需提出）** | 多课总入口 `index.html` · Word 版课程大纲（`.docx`） · A4 直接打印工作纸 · 老师使用说明 · 轻量化线上静态站打包 |
+
+![真实课堂完整交付文件夹示例（展示围绕本 Skill 产出进一步延展后的形态）](docs/showcase/06-delivery-bundle-structure.png)
+
+---
+
 ## 核心亮点
 
 ### 1. 四大视觉拨盘（Design Dials）
@@ -109,6 +154,14 @@ art-courseware-visual-director/
 ├── requirements.txt                      # Python 依赖（Pillow）
 ├── LICENSE                               # MIT 开源协议
 ├── .gitignore
+├── docs/
+│   └── showcase/                         # 真实产出效果截图
+│       ├── 01-style-tiles-overview.jpg
+│       ├── 02-archetype-zine.jpg
+│       ├── 03-archetype-velvet-lace.jpg
+│       ├── 04-archetype-journal.jpg
+│       ├── 05-cross-lesson-plaster-light.jpg
+│       └── 06-delivery-bundle-structure.png
 ├── scripts/
 │   └── analyze_assets.py                 # 60-30-10 素材取色与氛围分析脚本
 └── references/
@@ -122,9 +175,10 @@ art-courseware-visual-director/
 
 ## 后续计划
 
-- 补充不同世界观容器原型对应的真实课件截图展示
-- 增加可选的单文件 HTML 图片 Base64 自动内嵌打包脚本
-- 提供开箱即用的 `style-tiles.html` 三风格样张 starter 模板
+- [x] 补充不同世界观容器原型对应的真实课件截图展示
+- [ ] 增加可选的单文件 HTML 图片 Base64 自动内嵌打包脚本
+- [ ] 提供开箱即用的 `style-tiles.html` 三风格样张 starter 模板
+- [ ] 补充双视口自动截图验收指南
 
 ---
 

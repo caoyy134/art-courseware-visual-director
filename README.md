@@ -22,6 +22,51 @@ AI-generated presentations and HTML decks frequently suffer from five real-world
 
 ---
 
+## What You Actually Get (Real Outputs)
+
+Below is a real-world walkthrough built solely with this skill—from raw reference images to classroom-ready offline courseware.
+
+### ① Asset-First 60-30-10 Palette Report + `style-tiles.html`
+Before writing a full slide deck, the skill runs `scripts/analyze_assets.py` on your real reference images to derive a disciplined **60% neutral base / 30% structural ink / 10% focal accent** palette, then generates a lightweight `style-tiles.html` comparing **3 radically different visual directions** side by side so you can pick (or remix) a direction before committing.
+
+![Asset-first 60-30-10 color extraction report and 3-direction style tiles overview](docs/showcase/01-style-tiles-overview.jpg)
+
+### ② Three Distinct Worldviews from the Same Batch of Assets
+No cookie-cutter skins. With the exact same lesson photos, the skill builds genuinely different containers, navigation mechanics, and tactile surfaces—each supporting full-screen interactive preview:
+
+| A · Indie Zine Comic Issue | B · Velvet & Lace Showcase | C · Ring-Bound Grid Journal |
+| :---: | :---: | :---: |
+| ![Indie Zine comic issue archetype](docs/showcase/02-archetype-zine.jpg) | ![Velvet and lace showcase archetype](docs/showcase/03-archetype-velvet-lace.jpg) | ![Ring-bound grid journal archetype](docs/showcase/04-archetype-journal.jpg) |
+| Halftone newsprint dots + black vertical spine + tilted comic panels + instant style-filter switches | Soft velvet stage + SVG lace scallops + circular badge tray navigation + mouse-triggered foil sheen & card flips | 5mm grid paper + metal binder rings + colored index tabs + interactive checklist sheet |
+
+### ③ Classroom-Ready Single-File Offline 16:9 Deck + Cross-Lesson Anti-Collision
+When you start the next lesson (for example, a sketching light-and-shadow class), the skill reads `references/style-registry.json` to avoid repeating previous polarity, hues, and layout chrome. Here it shifts to a completely new **"Sketch Paper Wall · Optical Drafting Board"** world:
+
+![Cross-lesson anti-collision example: sketch paper wall with 0 to 180 degree optical ruler](docs/showcase/05-cross-lesson-plaster-light.jpg)
+
+- **Navigation built into the world**: left `0°–180°` optical ruler, masking-tape photo mounts, bottom-right dog-ear page turner;
+- **Fixed `1440×810` proportional 16:9 stage**: scales smoothly with zero reflow across 70–80" TVs and narrow side-panel previews;
+- **Built for real classrooms**: back-row legible large typography, floating countdown timer (`T`), click-to-zoom lightbox, and **Base64-embedded assets** that run 100% offline.
+
+### ④ Reusable Build Script, Registry Write-Back & Separated Lesson Plan
+Alongside the finished single-file HTML deck, the skill leaves behind:
+- **A reusable offline packing script** (e.g., `build_*.py` / `pack_singlefile.py`) so swapping updated artwork and rebuilding takes seconds;
+- **An updated `references/style-registry.json` fingerprint** so the next lesson automatically stays visually distinct;
+- **Clean separation of teacher notes** — verbose scripts and minute-by-minute schedules stay out of student slides and live in companion Markdown lesson plans.
+
+### Honest Scope: Skill-Only vs. Extended Course Bundle
+
+A real classroom delivery folder can grow well beyond a single HTML deck (like the example below). Here is exactly what this skill guarantees on its own versus optional extras you can ask your AI assistant to add afterward:
+
+| Scope | Deliverables |
+| :--- | :--- |
+| **Included with this skill alone** | 60-30-10 asset color report · `style-tiles.html` (3 directions) · 100% offline single-file 16:9 interactive HTML deck (custom micro-interactions, TV-safe typography, floating timer) · reusable offline Base64 build script · updated `style-registry.json` entry · separated teacher-note workflow |
+| **Optional add-ons (ask your agent to extend)** | Multi-lesson portal `index.html` · Word syllabus (`.docx`) · printable A4 worksheets · teacher quick-start guide · lightweight web-hosted static bundle |
+
+![Example of a full extended classroom delivery folder built around the skill's core outputs](docs/showcase/06-delivery-bundle-structure.png)
+
+---
+
 ## Key Highlights
 
 ### 1. Four Explicit Design Dials
@@ -109,6 +154,14 @@ art-courseware-visual-director/
 ├── requirements.txt                      # Python dependency (Pillow)
 ├── LICENSE                               # MIT License
 ├── .gitignore
+├── docs/
+│   └── showcase/                         # Real-world output screenshots
+│       ├── 01-style-tiles-overview.jpg
+│       ├── 02-archetype-zine.jpg
+│       ├── 03-archetype-velvet-lace.jpg
+│       ├── 04-archetype-journal.jpg
+│       ├── 05-cross-lesson-plaster-light.jpg
+│       └── 06-delivery-bundle-structure.png
 ├── scripts/
 │   └── analyze_assets.py                 # 60-30-10 asset color & mood analyzer
 └── references/
@@ -122,9 +175,10 @@ art-courseware-visual-director/
 
 ## Roadmap
 
-- Add sample screenshots of real classroom decks generated with different worldview archetypes
-- Provide an optional single-file HTML Base64 packer helper script
-- Expand starter templates for `style-tiles.html`
+- [x] Add real showcase screenshots across multiple worldview archetypes
+- [ ] Provide an optional single-file HTML Base64 packer helper script
+- [ ] Expand starter templates for `style-tiles.html`
+- [ ] Add automated dual-viewport screenshot verification guide
 
 ---
 
