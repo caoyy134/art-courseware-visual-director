@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-01-01",
+  "description": "跨课历史风格登记表示例（已脱敏，仅供参考字段格式）。请在 style-registry.json 中维护你自己的真实课程记录。",
+  "courses": [
+    {
+      "course_id": "example-classical-plaster",
+      "title": "示例课程：古典石膏头像光影与结构",
+      "path": "courses/example-classical-plaster/index.html",
+      "theme_polarity": "暗调",
+      "palette_family": "炭褐古铜鎏金 / 暖灰石膏",
+      "dominant_hex": "#120F0C",
+      "accent_hex": "#CFA869",
+      "layout_skeleton": "展厅暗墙无框画幅 + 极简章节门牌导航",
+      "surface_tactility": "极淡胶片噪点 + 博物馆聚光径向渐变",
+      "typography": "罗马碑铭衬线体 + 现代无衬线说明",
+      "dials": {
+        "variance": 6,
+        "motion": 5,
+        "density": 3
+      },
+      "status": "example"
+    },
+    {
+      "course_id": "example-zine-oc",
+      "title": "示例课程：独立 Zine 漫画原创角色设计",
+      "path": "courses/example-zine-oc/index.html",
+      "theme_polarity": "亮调",
+      "palette_family": "暖新闻纸 + 纯墨黑 + 酸性柠檬黄 / 朋克品红",
+      "dominant_hex": "#F7F3E3",
+      "accent_hex": "#FFE11A / #FF1F6E",
+      "layout_skeleton": "左侧 48px 竖排刊脊 + 倾斜粗黑漫格分镜 + 右下硬边漫画翻页章",
+      "surface_tactility": "SVG 离线半调印刷网点 + 偏移硬阴影 + 斜贴印章贴条",
+      "typography": "粗黑撞色标题（硬投影）+ 紧凑无衬线大字正文 + 等宽刊号",
+      "dials": {
+        "variance": 9,
+        "motion": 7,
+        "density": 5
+      },
+      "status": "example"
+    }
+  ]
+}

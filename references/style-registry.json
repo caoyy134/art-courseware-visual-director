@@ -1,0 +1,6 @@
+{
+  "version": "1.0",
+  "updated_at": "",
+  "description": "跨课历史风格登记表（防撞黑名单）。每次设计新课前必须查阅，严禁连续两课沿用相同的明暗基调、主色族和导航/页面骨架。字段格式请参考 style-registry.example.json。",
+  "courses": []
+}
